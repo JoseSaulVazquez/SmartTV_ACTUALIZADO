@@ -42,7 +42,7 @@ class PlayActivity : FragmentActivity() {
             
             descriptionTextView.postDelayed({
                 descriptionTextView.visibility = View.GONE
-            }, 3000)
+            }, 7000)
         }
     }
 }

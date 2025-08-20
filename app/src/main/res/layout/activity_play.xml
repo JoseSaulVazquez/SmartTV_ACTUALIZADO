@@ -8,10 +8,21 @@
     android:layout_height="match_parent"
     tools:context=".PlayActivity">
 
-
     <VideoView
         android:id="@+id/videoView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_centerInParent="true"/>
+
+
+    <TextView
+        android:id="@+id/descriptionTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:background="#80000000"
+        android:padding="18dp"
+        android:visibility="gone"
+        android:layout_gravity="bottom|center_horizontal"/>
 </FrameLayout>

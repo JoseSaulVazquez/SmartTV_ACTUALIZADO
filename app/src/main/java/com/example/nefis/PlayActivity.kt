@@ -3,14 +3,15 @@ package com.example.nefis
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
 import android.net.Uri
-import android.util.Log
+import android.view.View
 import android.widget.MediaController
+import android.widget.TextView
 import android.widget.VideoView
 
 class PlayActivity : FragmentActivity() {
 
     companion object{
-        const val MOVIE_EXTRA="extra:movie"
+        const val MOVIE_EXTRA = "extra:movie"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,24 +19,30 @@ class PlayActivity : FragmentActivity() {
         setContentView(R.layout.activity_play)
 
         val videoView = findViewById<VideoView>(R.id.videoView)
+        val descriptionTextView = findViewById<TextView>(R.id.descriptionTextView)
 
-        val video: Video? =intent.getParcelableExtra<Video>(PlayActivity.MOVIE_EXTRA)
+        val video: Video? = intent.getParcelableExtra<Video>(MOVIE_EXTRA)
 
-        var path=""
         if (video != null) {
-            path = "android.resource://" + packageName + "/" + video.video
+            val path = "android.resource://$packageName/${video.video}"
+            val uri = Uri.parse(path)
+
+            val mediaController = MediaController(this)
+            mediaController.setAnchorView(videoView)
+            videoView.setMediaController(mediaController)
+
+            videoView.setVideoURI(uri)
+            videoView.requestFocus()
+            videoView.start()
+
+
+            descriptionTextView.text = video.description
+            descriptionTextView.visibility = View.VISIBLE
+
+            
+            descriptionTextView.postDelayed({
+                descriptionTextView.visibility = View.GONE
+            }, 3000)
         }
-
-        val uri = Uri.parse(path)
-
-
-        val mediaController = MediaController(this)
-        mediaController.setAnchorView(videoView)
-        videoView.setMediaController(mediaController)
-
-        videoView.setVideoURI(uri)
-        videoView.requestFocus()
-        videoView.start()
-
     }
 }
